@@ -1,0 +1,22 @@
+# Cooked Books Detector input — one row per line item
+# company: Brittle Steel Works (fictional)
+field,prior,current
+revenue,900,820
+cogs,760,740
+sga,110,112
+depreciation,60,62
+ebit,30,-20
+netIncome,5,-45
+cfo,40,18
+receivables,120,115
+inventory,200,210
+currentAssets,380,360
+ppe,700,670
+securities,0,0
+totalAssets,1150,1090
+currentLiabilities,400,430
+longTermDebt,520,540
+totalLiabilities,980,1010
+retainedEarnings,30,-15
+marketCap,150,70
+sharesOutstanding,80,80

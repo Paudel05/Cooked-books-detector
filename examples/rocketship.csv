@@ -1,0 +1,22 @@
+# Cooked Books Detector input — one row per line item
+# company: Rocketship Robotics (fictional)
+field,prior,current
+revenue,400,720
+cogs,220,430
+sga,90,150
+depreciation,20,21
+ebit,48,120
+netIncome,30,85
+cfo,35,-40
+receivables,60,250
+inventory,50,140
+currentAssets,200,470
+ppe,150,260
+securities,10,10
+totalAssets,520,1150
+currentLiabilities,110,330
+longTermDebt,90,300
+totalLiabilities,230,680
+retainedEarnings,120,200
+marketCap,2000,5200
+sharesOutstanding,50,56

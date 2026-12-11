@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cooked Books Detector — is this company cooking its books?</title>
+  <meta name="description" content="Free, open-source forensic accounting tool. Paste two years of financial statements and get a fraud-risk score using the Beneish M-Score, Altman Z-Score, Piotroski F-Score, accrual analysis and Benford's Law. Runs 100% in your browser.">
+  <meta property="og:title" content="Cooked Books Detector">
+  <meta property="og:description" content="Is this company cooking its books? Forensic accounting red flags in seconds — Beneish, Altman, Piotroski, Benford. Free and private.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#e4572e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e4572e'/%3E%3Cpath d='M32 12c4 8 12 12 12 24a12 12 0 0 1-24 0c0-6 3-9 5-12 1 4 3 6 5 6-2-6-1-12 2-18z' fill='%23fff7ea'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Cooked Books Detector home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--heat)"/><path d="M32 12c4 8 12 12 12 24a12 12 0 0 1-24 0c0-6 3-9 5-12 1 4 3 6 5 6-2-6-1-12 2-18z" fill="#fff7ea"/></svg>
+      <span>Cooked Books <em>Detector</em></span>
+    </a>
+    <nav class="topnav">
+      <a href="#how">How it works</a>
+      <a id="repo-link" href="https://github.com/" target="_blank" rel="noopener">GitHub ★</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Open-source forensic accounting · runs 100% in your browser</p>
+      <h1>Is this company <span class="hot">cooking</span> its books?</h1>
+      <p class="lede">Enter two years of financial statements. Five forensic models used by auditors, short-sellers and analysts check them for the patterns that come before scandals, and tell you in plain language what looks wrong.</p>
+      <div class="sample-row" id="sample-row" aria-label="Try a sample company"></div>
+    </section>
+
+    <div class="workspace">
+      <!-- ============ INPUT ============ -->
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="panel-head">
+          <h2 id="input-title">The numbers</h2>
+          <div class="tool-row">
+            <label class="btn ghost small" for="csv-file">Import CSV<input id="csv-file" type="file" accept=".csv,text/csv" hidden></label>
+            <button class="btn ghost small" id="btn-template" type="button">Export CSV</button>
+            <button class="btn ghost small" id="btn-clear" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <label class="field wide">
+            <span>Company</span>
+            <input id="company" type="text" placeholder="e.g. Acme Corp" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Currency</span>
+            <input id="currency" type="text" placeholder="USD" maxlength="6">
+          </label>
+          <label class="field">
+            <span>Units</span>
+            <select id="unit">
+              <option value="">as entered</option>
+              <option value="thousands">thousands</option>
+              <option value="millions" selected>millions</option>
+              <option value="billions">billions</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="input-table" id="input-table">
+            <thead><tr><th scope="col">Line item</th><th scope="col">Prior year</th><th scope="col">Current year</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <details class="benford-box" id="benford-box">
+          <summary><strong>Benford's Law test</strong> <span class="muted">— optional: paste transactions or ledger amounts</span></summary>
+          <p class="small muted">One number per line, or separated by spaces. Works best with 100+ invoices, expense claims, payments or journal entries. Commas are read as thousands separators.</p>
+          <textarea id="benford-input" rows="6" placeholder="12,480.00&#10;3,912.50&#10;187.20&#10;…"></textarea>
+          <p class="small" id="benford-count"></p>
+        </details>
+
+        <p class="privacy small"><span aria-hidden="true">🔒</span> Nothing leaves your device. No server, no tracking, no sign-up.</p>
+      </section>
+
+      <!-- ============ REPORT ============ -->
+      <section class="panel report-panel" aria-labelledby="report-title" aria-live="polite">
+        <div class="panel-head">
+          <h2 id="report-title">Forensic report</h2>
+          <div class="tool-row">
+            <button class="btn ghost small" id="btn-share" type="button">Copy share link</button>
+            <button class="btn ghost small" id="btn-print" type="button">Save PDF</button>
+            <button class="btn ghost small" id="btn-json" type="button">JSON</button>
+          </div>
+        </div>
+        <div id="report"></div>
+      </section>
+    </div>
+
+    <section class="how" id="how">
+      <h2>How it works</h2>
+      <p class="lede small-lede">Each model looks at the accounts from a different angle. The Cook-o-meter blends them into one 0–100 risk score. Weights are shown in every report.</p>
+      <div class="how-grid">
+        <article>
+          <h3>Beneish M-Score <span class="w">40%</span></h3>
+          <p>An 8-ratio model built from real earnings manipulators. It caught Enron's warning signs before the collapse. Above −1.78 means "likely manipulator".</p>
+          <p class="ref">Beneish, M. D. (1999). <em>The Detection of Earnings Manipulation.</em> Financial Analysts Journal 55(5).</p>
+        </article>
+        <article>
+          <h3>Accruals &amp; cash <span class="w">35%</span></h3>
+          <p>Real profits turn into cash. When net income runs far ahead of operating cash flow, earnings are usually overstated and tend to reverse.</p>
+          <p class="ref">Sloan, R. G. (1996). <em>Do Stock Prices Fully Reflect Information in Accruals and Cash Flows?</em> The Accounting Review 71(3).</p>
+        </article>
+        <article>
+          <h3>Altman Z-Score <span class="w">15%</span></h3>
+          <p>Bankruptcy-risk model. Distress isn't fraud, but it is the most common motive for it. Uses Z'' automatically when there is no market value.</p>
+          <p class="ref">Altman, E. I. (1968). <em>Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy.</em> Journal of Finance 23(4).</p>
+        </article>
+        <article>
+          <h3>Piotroski F-Score <span class="w">10%</span></h3>
+          <p>Nine pass/fail tests of profitability, leverage, liquidity and efficiency. Shows whether the business underneath is improving or decaying.</p>
+          <p class="ref">Piotroski, J. D. (2000). <em>Value Investing: The Use of Historical Financial Statement Information.</em> Journal of Accounting Research 38.</p>
+        </article>
+        <article>
+          <h3>Benford's Law <span class="w">up to 20%</span></h3>
+          <p>In natural financial data, about 30% of numbers start with 1 and fewer than 5% start with 9. Invented or threshold-dodging figures break this pattern.</p>
+          <p class="ref">Nigrini, M. J. (2012). <em>Benford's Law: Applications for Forensic Accounting, Auditing, and Fraud Detection.</em> Wiley.</p>
+        </article>
+      </div>
+      <p class="disclaimer"><strong>Read this first:</strong> these are statistical screening tools, not accusations. A high score means "look closer", never "this is fraud". Unusual but honest events (acquisitions, restructurings, accounting-standard changes) can trigger flags. Not investment, legal or audit advice.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Cooked Books Detector · MIT licensed · <a href="https://github.com/" id="repo-link-2" target="_blank" rel="noopener">source code</a></span>
+    <span class="muted">Sample companies are fictional.</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

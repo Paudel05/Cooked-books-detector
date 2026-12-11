@@ -1,0 +1,22 @@
+# Cooked Books Detector input — one row per line item
+# company: Your company
+field,prior,current
+revenue,,
+cogs,,
+sga,,
+depreciation,,
+ebit,,
+netIncome,,
+cfo,,
+receivables,,
+inventory,,
+currentAssets,,
+ppe,,
+securities,,
+totalAssets,,
+currentLiabilities,,
+longTermDebt,,
+totalLiabilities,,
+retainedEarnings,,
+marketCap,,
+sharesOutstanding,,

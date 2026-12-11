@@ -1,0 +1,22 @@
+# Cooked Books Detector input — one row per line item
+# company: Steady Pantry Foods (fictional)
+field,prior,current
+revenue,1200,1290
+cogs,780,834
+sga,240,255
+depreciation,45,48
+ebit,118,128
+netIncome,72,80
+cfo,98,121
+receivables,100,106
+inventory,140,147
+currentAssets,420,450
+ppe,520,540
+securities,20,22
+totalAssets,1150,1205
+currentLiabilities,260,268
+longTermDebt,280,270
+totalLiabilities,600,605
+retainedEarnings,380,425
+marketCap,1400,1550
+sharesOutstanding,100,99
