@@ -7,13 +7,12 @@
 **Free, open-source forensic accounting.** Enter two years of financial statements and get a 0–100 fraud-risk score.
 Five academic models used by auditors, short-sellers and analysts check the numbers and explain each red flag in plain language.
 
-[![Tests](https://github.com/YOUR-USERNAME/cooked-books-detector/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
-[![Deploy](https://github.com/YOUR-USERNAME/cooked-books-detector/actions/workflows/pages.yml/badge.svg)](../../actions/workflows/pages.yml)
+
 ![License: MIT](https://img.shields.io/badge/license-MIT-e4572e)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-2f7d5b)
 ![Runs in browser](https://img.shields.io/badge/privacy-100%25%20client--side-3d5a80)
 
-**[▶ Try the live demo](https://YOUR-USERNAME.github.io/cooked-books-detector/)**
+**[▶ Try the live demo](https://paudel05.github.io/Cooked-books-detector/)**
 
 <img src="docs/screenshot.png" alt="Cooked Books Detector screenshot" width="900">
 
@@ -55,12 +54,12 @@ But those models are locked in spreadsheets, paywalled terminals and textbooks. 
 ## Quick start
 
 ### In the browser
-Open the [live demo](https://YOUR-USERNAME.github.io/cooked-books-detector/) and click a sample company, or enter your own numbers.
+Open the [live demo](https://paudel05.github.io/cooked-books-detector/) and click a sample company, or enter your own numbers.
 
 To run it locally:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/cooked-books-detector.git
+git clone https://github.com/Paudel05/cooked-books-detector.git
 cd cooked-books-detector
 npm start            # or: python3 -m http.server 8080
 # open http://localhost:8080
